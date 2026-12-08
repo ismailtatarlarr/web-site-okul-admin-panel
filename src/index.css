@@ -1,0 +1,144 @@
+﻿@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #495057;
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #212529;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@keyframes okul-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes okul-photo-strip {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gercek-okul-glide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(72px, 0, 0);
+  }
+}
+
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+@keyframes okul-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-okul-marquee {
+  animation: okul-marquee 26s linear infinite;
+}
+
+.animate-okul-photo-strip {
+  animation: okul-photo-strip 42s linear infinite;
+}
+
+.animate-okul-photo-strip:hover {
+  animation-play-state: paused;
+}
+
+.animate-gercek-okul-glide {
+  animation: gercek-okul-glide 2.8s ease-in-out infinite alternate;
+}
+
+.animate-hero-ken-burns {
+  animation: hero-ken-burns 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-okul-float-slow {
+  animation: okul-float-slow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes okul-hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes hero-content-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-hero-content-in {
+  animation: hero-content-in 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-okul-marquee,
+  .animate-okul-photo-strip,
+  .animate-gercek-okul-glide,
+  .animate-hero-ken-burns,
+  .animate-okul-float-slow {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+
+@keyframes okul-teachers {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.625rem));
+  }
+}
+
+.animate-okul-teachers {
+  animation: okul-teachers 45s linear infinite;
+}
+
+.animate-okul-teachers:hover {
+  animation-play-state: paused;
+}
+
+.teacher-fade {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-okul-teachers {
+    animation: none;
+  }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16191D"/>
+      <stop offset="1" stop-color="#343A40"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <text x="540" y="420" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#FF9EA2" letter-spacing="5" text-anchor="middle">BAŞARIYI ÖDÜLLENDİRİYORUZ</text>
+  <text x="540" y="580" font-family="Arial, Helvetica, sans-serif" font-size="120" font-weight="900" fill="#ffffff" text-anchor="middle">BURSLULUK</text>
+  <text x="540" y="730" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="900" fill="#DA2128" text-anchor="middle">SINAVI</text>
+  <circle cx="540" cy="1140" r="270" fill="#DA2128" opacity="0.9"/>
+  <circle cx="540" cy="1140" r="205" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="18 16" opacity="0.5"/>
+  <text x="540" y="1140" font-family="Arial, Helvetica, sans-serif" font-size="150" font-weight="900" fill="#ffffff" text-anchor="middle">%100</text>
+  <text x="540" y="1215" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="4">BURS İMKÂNI</text>
+  <text x="540" y="1520" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#ffffff" text-anchor="middle">Sınav tarihi: 15 Ocak 2027</text>
+  <rect x="300" y="1600" width="480" height="100" rx="50" fill="#DA2128"/>
+  <text x="540" y="1664" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#ffffff" text-anchor="middle">Hemen Başvur</text>
+</svg>
