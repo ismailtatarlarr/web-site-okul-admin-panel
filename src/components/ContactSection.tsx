@@ -217,7 +217,7 @@ export default function ContactSection({
               src={mapSrc}
               className="absolute inset-0 w-full h-full border-0"
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
             <a

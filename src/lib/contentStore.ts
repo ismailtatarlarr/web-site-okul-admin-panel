@@ -49,10 +49,29 @@ export interface ContentOverrides {
 
 const DRAFT_KEY = 'okul_content_draft_v2';
 
+// javascript:, vbscript: ve gorsel olmayan data: adreslerini etkisiz hale getirir.
+function safeUrl(v: string): string {
+  const t = v.replace(/[\x00-\x20]/g, '');
+  if (/^(javascript|vbscript):/i.test(t)) return '#';
+  if (/^data:/i.test(t) && !/^data:image\//i.test(t)) return '#';
+  return v;
+}
+
+function sanitize<T>(value: T): T {
+  if (typeof value === 'string') return safeUrl(value) as unknown as T;
+  if (Array.isArray(value)) return value.map(sanitize) as unknown as T;
+  if (value && typeof value === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) out[k] = sanitize(v);
+    return out as T;
+  }
+  return value;
+}
+
 export function readDraft(): ContentOverrides | null {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
-    return raw ? (JSON.parse(raw) as ContentOverrides) : null;
+    return raw ? sanitize(JSON.parse(raw) as ContentOverrides) : null;
   } catch {
     return null;
   }
@@ -74,7 +93,7 @@ export async function loadOverrides(): Promise<ContentOverrides> {
     const res = await fetch('./content.json', { cache: 'no-cache' });
     if (!res.ok) return {};
     const data = (await res.json()) as ContentOverrides;
-    return data && typeof data === 'object' ? data : {};
+    return data && typeof data === 'object' ? sanitize(data) : {};
   } catch {
     return {};
   }
